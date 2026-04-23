@@ -1,0 +1,404 @@
+.wrap {
+  padding: var(--s-7) 0 var(--s-9);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-5);
+  align-items: end;
+  margin-bottom: var(--s-6);
+}
+
+.headerLeft {
+  display: flex;
+  gap: var(--s-6);
+  align-items: baseline;
+}
+
+.num {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-4);
+  letter-spacing: 0.14em;
+  border-top: 1px solid var(--ink);
+  padding-top: var(--s-2);
+  min-width: 80px;
+  align-self: flex-start;
+}
+
+.title {
+  font-family: var(--font-serif-stack);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.title em {
+  font-style: normal;
+  color: var(--teal);
+}
+
+.sub {
+  font-family: var(--font-mono-stack);
+  font-size: 0.78rem;
+  color: var(--ink-4);
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--r-2);
+  transition: all var(--dur-1) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btnPrimary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btnPrimary:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   Summary cards
+   ========================================================================== */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: var(--s-5);
+  position: relative;
+  overflow: hidden;
+}
+
+.cardLabel {
+  font-family: var(--font-mono-stack);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: var(--s-3);
+}
+
+.cardValue {
+  font-family: var(--font-mono-stack);
+  font-size: 1.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.cardValueSmall {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.cardSub {
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px dashed var(--paper-line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ink-4);
+  font-family: var(--font-mono-stack);
+}
+
+.cardAccent {
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cardAccent .cardValue {
+  color: var(--teal-2);
+}
+
+/* ==========================================================================
+   Table
+   ========================================================================== */
+.tableWrap {
+  background: var(--bg-elev);
+  border: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tableHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.tableTitle {
+  font-family: var(--font-serif-stack);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.tableCount {
+  font-family: var(--font-mono-stack);
+  font-size: 0.72rem;
+  color: rgba(250, 248, 244, 0.6);
+  letter-spacing: 0.1em;
+}
+
+.tableFilter {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  background: rgba(250, 248, 244, 0.08);
+  padding: 6px 12px;
+  border-radius: var(--r-2);
+  font-size: 0.75rem;
+  color: var(--paper);
+  font-family: var(--font-mono-stack);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans-stack);
+  font-size: 0.875rem;
+}
+
+.table thead th {
+  text-align: left;
+  font-family: var(--font-mono-stack);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+  font-weight: 500;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.table thead th:first-child {
+  padding-left: 18px;
+}
+
+.table thead th:last-child {
+  padding-right: 18px;
+  text-align: right;
+}
+
+.table tbody td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--ink-2);
+}
+
+.table tbody td:first-child {
+  padding-left: 18px;
+}
+
+.table tbody td:last-child {
+  padding-right: 18px;
+  text-align: right;
+}
+
+.table tbody tr {
+  transition: background var(--dur-1) var(--ease-out);
+}
+
+.table tbody tr:hover {
+  background: var(--paper);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cellTs {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+.cellVendor {
+  font-family: var(--font-serif-stack);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.cellInvoiceNo {
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.cellDate {
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cellDateLate {
+  color: var(--vermilion);
+  font-weight: 500;
+}
+
+.cellAmount {
+  font-family: var(--font-mono-stack);
+  font-size: 0.9375rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cellStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-family: var(--font-mono-stack);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.statusOk {
+  background: var(--teal-bg);
+  color: var(--teal-2);
+}
+
+.statusPartial {
+  background: rgba(181, 137, 28, 0.14);
+  color: var(--warn);
+}
+
+.statusError {
+  background: rgba(198, 40, 40, 0.1);
+  color: var(--vermilion-2);
+}
+
+.cellRegistered {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cellRegisteredMissing {
+  color: var(--vermilion);
+}
+
+.cellLinks {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: flex-end;
+}
+
+.cellLink {
+  color: var(--ink-4);
+  transition: color var(--dur-1) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+}
+
+.cellLink:hover {
+  color: var(--teal);
+}
+
+.legend {
+  margin-top: var(--s-4);
+  display: flex;
+  gap: var(--s-5);
+  align-items: center;
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-4);
+  padding: var(--s-3) 0;
+  border-top: 1px dashed var(--border);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Responsive — horizontal scroll on table, stack cards
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+  .headerLeft {
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .tableWrap {
+    overflow-x: auto;
+  }
+  .table {
+    min-width: 900px;
+  }
+}

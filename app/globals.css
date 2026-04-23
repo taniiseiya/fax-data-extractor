@@ -1,49 +1,294 @@
+/* ==========================================================================
+   invoice-slack-sheets — Design Tokens
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette — paper / ink / 朱 / teal */
+  --paper: #faf8f4;
+  --paper-2: #f3efe7;
+  --paper-line: #e8e3d8;
+  --ink: #0e0e0e;
+  --ink-2: #2c2c2a;
+  --ink-3: #5a5754;
+  --ink-4: #908c86;
+  --teal: #006b6b;
+  --teal-2: #00504f;
+  --teal-bg: #e4efef;
+  --vermilion: #c62828;
+  --vermilion-2: #a11f1f;
+  --mint: #7fffb3;
+  --sky-bg: #eef4f5;
+  --warn: #b5891c;
+
+  /* Semantic */
+  --bg: var(--paper);
+  --bg-elev: #ffffff;
+  --text: var(--ink);
+  --text-muted: var(--ink-3);
+  --text-subtle: var(--ink-4);
+  --border: var(--paper-line);
+  --accent: var(--teal);
+  --stamp: var(--vermilion);
+
+  /* Typography */
+  --font-sans-stack: var(--font-sans), 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic Medium', 'Meiryo', sans-serif;
+  --font-serif-stack: var(--font-serif), 'Hiragino Mincho ProN',
+    'Yu Mincho', 'YuMincho', serif;
+  --font-mono-stack: var(--font-mono), 'SF Mono', 'Menlo', monospace;
+
+  /* Scale */
+  --fs-display: clamp(2.5rem, 5vw, 4.25rem);
+  --fs-h1: clamp(1.75rem, 3.2vw, 2.625rem);
+  --fs-h2: clamp(1.375rem, 2.2vw, 1.875rem);
+  --fs-h3: 1.125rem;
+  --fs-body: 0.9375rem;
+  --fs-small: 0.8125rem;
+  --fs-caption: 0.75rem;
+
+  /* Spacing (8pt grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Radius */
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 8px;
+  --r-4: 12px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 150ms;
+  --dur-2: 260ms;
+  --dur-3: 420ms;
+  --dur-4: 680ms;
+
+  /* Layout */
+  --container: 1180px;
+  --nav-h: 64px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================================================
+   Base reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  height: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-stack);
+  font-size: var(--fs-body);
+  line-height: 1.72;
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'palt' 1;
+  letter-spacing: 0.01em;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  transition: color var(--dur-1) var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Typography primitives (reusable classes; also used via composition)
+   ========================================================================== */
+.font-serif {
+  font-family: var(--font-serif-stack);
+}
+
+.font-mono {
+  font-family: var(--font-mono-stack);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Paper grain — subtle, only visible in light mode */
+.paper-bg {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(14, 14, 14, 0.025) 1px,
+      transparent 0
+    );
+  background-size: 3px 3px;
+}
+
+/* Ruled paper — horizontal lines for editorial feel */
+.ruled {
+  background-image: linear-gradient(
+    transparent 0,
+    transparent calc(1.72em - 1px),
+    var(--paper-line) calc(1.72em - 1px),
+    var(--paper-line) 1.72em
+  );
+  background-size: 100% 1.72em;
+  line-height: 1.72em;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--s-5);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stampPress {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-12deg);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Selection
+   ========================================================================== */
+::selection {
+  background: var(--teal);
+  color: var(--paper);
 }
